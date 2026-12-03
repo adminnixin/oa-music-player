@@ -1,0 +1,50 @@
+[package]
+name = "oa-music-player"
+version = "0.1.0"
+description = "OA Music Player - local audio player with a modular studio mode"
+edition = "2021"
+license = "MIT"
+
+[lib]
+name = "oa_music_player_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+parking_lot = "0.12"
+crossbeam-channel = "0.5"
+rtrb = "0.3"
+cpal = "0.15"
+symphonia = { version = "0.5", features = ["all", "opt-simd"] }
+rubato = "0.16"
+rustfft = "6"
+lofty = "0.22"
+id3 = "1"
+walkdir = "2"
+rayon = "1"
+encoding_rs = "0.8"
+chardetng = "0.1"
+base64 = "0.22"
+window-vibrancy = "0.8"
+
+[target.'cfg(windows)'.dependencies]
+wasapi = "0.19"
+
+# Decoding / DSP must be fast even in debug builds, or playback will underrun.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+lto = true
+codegen-units = 1
